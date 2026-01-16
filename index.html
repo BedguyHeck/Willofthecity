@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will Of The City</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  /* Global Body */
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #111, #1a1a1a);
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+    transition: all 1s ease;
+  }
+
+  /* Hide / show elements */
+  .hidden { display: none; }
+  
+  /* Cards */
+  #intro, #generator {
+    max-width: 600px;
+    background: #1e1e1e;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: all 0.6s ease;
+  }
+
+  #intro.show, #generator.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Headings */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #aad4d4; /* soft cyan-ish */
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    color: #ccc;
+  }
+
+  /* Symbol */
+  #symbolContainer {
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  #symbolContainer img {
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  #symbolContainer img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Prescript Card */
+  #prescript {
+    background: #262626;
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: #aad4d4;
+  }
+
+  /* Buttons */
+  button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #333;
+    color: #aad4d4;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    margin: 10px;
+  }
+
+  button:hover {
+    background: #444;
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  /* Fade-out for decline */
+  .fade-out {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+</style>
+</head>
+<body>
+
+<!-- Intro Screen -->
+<div id="intro" class="show">
+  <h1>The Index Invitation</h1>
+  <p>The Will of the City has sent a prescript to invite you to join the index. Accept or Refuse?</p>
+  <button id="acceptBtn">Accept</button>
+  <button id="declineBtn">Decline</button>
+</div>
+
+<!-- Prescript Generator (hidden initially) -->
+<div id="generator" class="hidden">
+  <h1>Will of the City</h1>
+  <div id="symbolContainer">
+    <img src="https://static.wikia.nocookie.net/library-of-ruina/images/c/cb/IndexProselytesIcon.png/revision/latest?cb=20240605231900" alt="Index Symbol">
+  </div>
+  <div id="prescript">The Messenger have arrived to send the task.</div>
+  <button id="taskBtn">Open The Paper Slip</button>
+</div>
+
+<script>
+// Elements
+const intro = document.getElementById("intro");
+const generator = document.getElementById("generator");
+const acceptBtn = document.getElementById("acceptBtn");
+const declineBtn = document.getElementById("declineBtn");
+
+// Accept
+acceptBtn.addEventListener("click", () => {
+  intro.classList.add("hidden");
+  generator.classList.remove("hidden");
+  setTimeout(() => generator.classList.add("show"), 50);
+});
+
+// Decline dramatic fade-out
+declineBtn.addEventListener("click", () => {
+  document.body.classList.add("fade-out");
+  setTimeout(() => {
+    document.body.innerHTML = "<h1 style='color:#ff5555;'>The Will of the City has already known. Your action has benefited the Index.</h1>";
+    document.body.style.opacity = "1";
+    document.body.style.transform = "scale(1)";
+  }, 1000);
+});
+
+// --- Prescript Generator Code ---
+const prescripts = [
+  "Bow to the first person you meet",
+  "Draw the Index symbol on your notebook",
+  "Do not speak for the duration",
+  "Make a pipe bomb and put it on your neighbor's porch",
+  "Eat something sour while standing on one leg",
+  "Drown someone in a pool of blood",
+  "Send a curse to a friend",
+  "Kill",
+  "Take a walk backward for one minute",
+  "Stab someone and mutilate their body",
+  "Write your name in reverse on a piece of paper",
+  "Draw a mysterious symbol on a sticky note",
+  "Walk in a zig-zag pattern for 30 seconds",
+  "Clap your hands slowly ten times",
+  "Hum a random tune for one minute",
+  "Stab yourself in the arm with a kitchen knife",
+  "Step outside and touch a tree",
+  "Count all the objects on your desk",
+  "Go to your most loved one and throw them out a 5 story window",
+  "March in place for one minute",
+  "Touch your toes five times",
+  "Recite a poem you know from memory",
+  "Fly a plane into a building",
+  "Stand on one leg for thirty seconds",
+  "Write your favorite word ten times",
+  "Under no circumstances should you let someone that see you live",
+  "Draw a tiny circle on your hand",
+  "Clap only once every ten seconds for one minute",
+  "Close your eyes and breathe deeply five times",
+  "Snap off ten of someone's fingers",
+  "Trace the outline of your hand on paper",
+  "Balance a pen on your finger for ten seconds",
+  "Walk silently across the room",
+  "Pretend to help a elderly person before pushing them in front of a bus",
+  "Write a secret message in code",
+  "Draw a small X somewhere you can see",
+  "Pretend to tiptoe around an invisible object",
+  "Overdose someone before choking them to death",
+  "Wave your hand slowly in front of your face",
+  "Make a triangle with your fingers",
+  "Say a random compliment to yourself",
+  "Sleep for 1378 hours",
+  "Hold a pencil upright without touching it for ten seconds",
+  "Imagine a secret message being sent to you",
+  "Write your initials in a new style",
+  "Recite the digits of pi",
+  "Recite the digits of e",
+  "Walk in a circle slowly",
+  "Pretend you are writing a letter in the air",
+  "Paint the most beautiful picture with someones blood and flesh",
+  "Clap softly three times",
+  "Pretend to pull a lever in front of you",
+  "Write a single word on a piece of paper",
+  "At 9:05 PM, jump off a tall building",
+  "Pretend to lift an invisible weight",
+  "Draw a spiral in the air with your finger",
+  "Take one step forward and one step back",
+  "Count to twenty before doing a backflip off a bridge",
+  "Trace a pattern on your desk",
+  "Whisper a word to yourself",
+  "Pretend to open a secret passage",
+  "Check the Clock. If its even, jump off a cliff. If its odd, push someone else off a cliff.",
+  "Pretend to hand a small object to someone",
+  "Step lightly three times in a row",
+  "Draw a tiny house on a scrap of paper",
+  "Close the window and open it 5 googolplex times",
+  "Pretend to write a message on the wall",
+  "Make a small circle with your hands",
+  "Pretend to ring a bell in the air",
+  "Burn a Infant in front of their parents",
+  "Pretend to hide a small object",
+  "Step sideways without making a sound",
+  "Pretend to lift a heavy book and set it down",
+  "Get someone pregnant and then abort the fetus",
+  "Pretend to open a chest in front of you",
+  "Pretend to send a signal with your hands",
+  "Walk one step silently and pause",
+  "Turn left and right when you die",
+  "Pretend to place a mark on the floor",
+  "Pretend to close an invisible trapdoor",
+  "Suck Aiden's toes",
+];
+
+
+let timerInterval;
+let minutesLeft;
+let currentPrescript;
+const prescriptEl = document.getElementById("prescript");
+const taskBtn = document.getElementById("taskBtn");
+
+function receiveTask() {
+  clearInterval(timerInterval);
+  currentPrescript = prescripts[Math.floor(Math.random() * prescripts.length)];
+  minutesLeft = Math.floor(Math.random() * 120) + 1;
+  prescriptEl.textContent = `${minutesLeft} minute${minutesLeft > 1 ? "s" : ""}: ${currentPrescript}`;
+  timerInterval = setInterval(() => {
+    minutesLeft--;
+    if (minutesLeft > 0) {
+      prescriptEl.textContent = `${minutesLeft} minute${minutesLeft > 1 ? "s" : ""}: ${currentPrescript}`;
+    } else {
+      clearInterval(timerInterval);
+      prescriptEl.textContent = ` The prescript is sending a proxy to your location. Do not Resist. The Will of the city already knows. ${currentPrescript}`;
+    }
+  }, 60000);
+  taskBtn.textContent = "Completed Task";
+  taskBtn.onclick = completeTask;
+}
+
+function completeTask() {
+  clearInterval(timerInterval);
+  prescriptEl.textContent = ` Task completed: ${currentPrescript}`;
+  taskBtn.textContent = "Another Messenger has arrived. Open the Paper Slip?";
+  taskBtn.onclick = receiveTask;
+}
+
+taskBtn.onclick = receiveTask;
+</script>
+
+</body>
+</html>
